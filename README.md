@@ -2,9 +2,9 @@
 
 A Top Trumps style card game about the Python libraries behind machine learning.
 
-**Play:** https://dariandieck.github.io/PyQuartet/
+**Play:** https://pyquartet.dariandieck.com/
 
-**All cards:** https://dariandieck.github.io/PyQuartet/cards.html
+**All cards:** https://pyquartet.dariandieck.com/cards.html
 
 ## Motivation
 
