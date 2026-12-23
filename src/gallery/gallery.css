@@ -49,13 +49,19 @@ a {
   margin-bottom: 10px;
 }
 
-.back {
+.back,
+.author {
   text-decoration: none;
   font-weight: 600;
 }
 
-.back:hover {
+.back:hover,
+.author:hover {
   text-decoration: underline;
+}
+
+.author {
+  margin-left: auto;
 }
 
 h1 {

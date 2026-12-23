@@ -1,8 +1,9 @@
 import { polarityHint } from "../game/model.ts";
-import { CARDS_PAGE, REPO_URL, openUrl } from "../links.ts";
+import { openUrl } from "../links.ts";
 import { Button } from "../render/button.ts";
 import { CardSprite, linkAt } from "../render/cardView.ts";
 import { centeredRect, contains, drawArrow, drawText, textWidth, type Point, type Rect } from "../render/draw.ts";
+import { HtmlLinks } from "../render/htmlLinks.ts";
 import { colors } from "../render/theme.ts";
 import { canFullscreen, enterFullscreen, exitFullscreen, isFullscreen, isTouchDevice } from "../platform.ts";
 import { LobbyScene } from "./lobby.ts";
@@ -28,6 +29,7 @@ export class MenuScene implements Scene {
   private readonly buttons: Button[];
   private readonly fullscreenButton: Button;
   private readonly showcase: Showcase[];
+  private readonly links: HtmlLinks;
 
   constructor(private readonly app: AppContext) {
     this.fullscreenButton = new Button(centeredRect(100, 36, 160, 44), "Fullscreen", () =>
@@ -38,8 +40,6 @@ export class MenuScene implements Scene {
       new Button(centeredRect(640, 325, 380, 58), "Play vs Bot", () => this.start()),
       new Button(centeredRect(640, 397, 380, 58), "Create room", () => app.switchTo(new LobbyScene(app, "host"))),
       new Button(centeredRect(640, 469, 380, 58), "Join room", () => app.switchTo(new LobbyScene(app, "join"))),
-      new Button(centeredRect(1032, 694, 140, 32), "See all cards", () => window.location.assign(CARDS_PAGE), 14),
-      new Button(centeredRect(1182, 694, 140, 32), "View on GitHub", () => openUrl(REPO_URL), 14),
       this.fullscreenButton,
     ];
     const allowed = app.deck.cards.filter((card) => !SHOWCASE_EXCLUDED.has(card.library));
@@ -53,6 +53,7 @@ export class MenuScene implements Scene {
       { sprite: new CardSprite(cards[i1]!, 190, SHOWCASE_Y, { scale: 0.8, turn: 1 }), restTurn: 1, flipTurn: 2 },
       { sprite: new CardSprite(cards[i2]!, 1090, SHOWCASE_Y, { scale: 0.8, turn: 2 }), restTurn: 2, flipTurn: 1 },
     ].map((s) => ({ ...s, rect: s.sprite.rect(), tapped: false }));
+    this.links = new HtmlLinks(app);
   }
 
   private start(): void {
@@ -76,7 +77,12 @@ export class MenuScene implements Scene {
     }
   }
 
+  dispose(): void {
+    this.links.dispose();
+  }
+
   update(dt: number): void {
+    this.links.sync();
     this.time += dt;
     const step = SHOWCASE_FLIP_SPEED * dt;
     this.fullscreenButton.text = isFullscreen() ? "Exit fullscreen" : "Fullscreen";

@@ -33,6 +33,61 @@ body {
   pointer-events: none;
 }
 
+/* The title screen's links look like the buttons on the canvas (button.ts). Sizes are in logical pixels. */
+#links {
+  --px: 1px;
+  position: absolute;
+  inset: 0;
+}
+
+#links[hidden] {
+  display: none;
+}
+
+#links a {
+  position: absolute;
+  bottom: calc(9 * var(--px));
+  box-sizing: border-box;
+  width: calc(142 * var(--px));
+  height: calc(34 * var(--px));
+  border: calc(2 * var(--px)) solid #ffd43b;
+  border-radius: calc(11 * var(--px));
+  background: #3776ab;
+  color: #ebeef5;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: calc(14 * var(--px));
+  font-weight: 700;
+  line-height: calc(30 * var(--px));
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#links a:nth-child(1) {
+  left: calc(27 * var(--px));
+}
+
+#links a:nth-child(2) {
+  right: calc(177 * var(--px));
+}
+
+#links a:nth-child(3) {
+  right: calc(27 * var(--px));
+}
+
+#links a:focus-visible {
+  outline: calc(3 * var(--px)) solid rgba(75, 145, 205, 0.6);
+}
+
+@media (hover: hover) {
+  #links a:hover {
+    background: #4b91cd;
+  }
+}
+
 .game-input {
   position: absolute;
   box-sizing: border-box;

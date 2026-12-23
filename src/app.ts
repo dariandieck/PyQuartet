@@ -163,8 +163,9 @@ export class App implements AppContext {
     });
     window.addEventListener("keydown", (e) => {
       if (!HANDLED_KEYS.has(e.key) || e.repeat) return;
-      // Typing in a text field (lobby name/code) must not trigger game shortcuts or lose spaces.
-      if (e.target instanceof HTMLInputElement) return;
+      // Typing in a text field (lobby name/code) must not trigger game shortcuts or lose spaces, and Enter on a
+      // link has to open it.
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLAnchorElement) return;
       e.preventDefault();
       this.dispatch({ kind: "key", key: e.key });
     });
